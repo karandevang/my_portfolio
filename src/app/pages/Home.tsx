@@ -1,233 +1,159 @@
 import { motion } from "motion/react";
-import { ArrowRight, Github, Linkedin, Mail, Download } from "lucide-react";
-import { Link } from "react-router";
+import {
+  ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
+  Cpu, Network, Workflow, Code2, Layers3, Sparkles, MapPin, ExternalLink,
+  Server, Database, Smartphone, Zap, Terminal, GitBranch, Globe2
+} from "lucide-react";
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.18 },
+  transition: { duration: 0.65, ease: "easeOut" as const }
+};
+
+const philosophy = [
+  { icon: Network, number: "01", title: "Think beyond the code", copy: "I look at the whole system: how components communicate, where bottlenecks form, and what happens when things fail." },
+  { icon: Workflow, number: "02", title: "Build to solve problems", copy: "Technology is a tool. I care about useful outcomes, thoughtful trade-offs, and software that works in the real world." },
+  { icon: Sparkles, number: "03", title: "Never stop exploring", copy: "I stay curious across backend engineering, distributed computing, edge AI, and the ideas shaping what comes next." }
+];
+
+const experience = [
+  { date: "SEP 2026 — NOW", role: "Associate Systems Analyst", company: "UMass Lowell", detail: "Building and connecting enterprise workflows across .NET, DocuSign, Softdocs and Salesforce." },
+  { date: "OCT 2025 — MAY 2026", role: "Enterprise Applications Intern", company: "UMass Lowell", detail: "Automated document reconciliation and supported enterprise application integrations." },
+  { date: "JUN — AUG 2025", role: "Full-Stack Developer", company: "Zero to 1", detail: "Built asynchronous event pipelines and metadata-driven product experiences." },
+  { date: "AUG 2022 — JUL 2024", role: "Software Engineer", company: "SpurTree Technologies", detail: "Shipped distributed notification services and high-throughput .NET APIs for production systems." }
+];
+
+const stack = ["Python", "Java", "C#", "Go", "TypeScript", "FastAPI", "Spring Boot", ".NET", "Kafka", "GCP Pub/Sub", "PostgreSQL", "Redis", "Docker", "Kubernetes"];
+const exploring = ["Distributed systems", "Edge AI", "On-device inference", "Event-driven architecture"];
+const curious = ["AI infrastructure", "Decentralized compute", "Robotics & automation", "Human-centered tools"];
+
+function NetworkVisual() {
+  return (
+    <div className="network-visual" aria-label="Abstract distributed systems network illustration">
+      <div className="network-grid" />
+      <div className="network-orbit orbit-one" /><div className="network-orbit orbit-two" /><div className="network-orbit orbit-three" />
+      <svg className="network-lines" viewBox="0 0 560 500" role="img" aria-hidden="true">
+        <path d="M280 245 L135 115 L75 245 L155 365 L280 245 L425 115 L490 245 L405 365 Z" />
+        <path d="M135 115 L425 115 M75 245 L490 245 M155 365 L405 365 M135 115 L155 365 M425 115 L405 365" />
+        <path d="M280 245 L280 55 M280 245 L280 445 M75 245 L280 55 L490 245 L280 445 Z" />
+      </svg>
+      <div className="core-node"><div className="core-ring"><Network size={31} /></div><span>SYSTEM CORE</span><small>distributed · resilient · adaptive</small></div>
+      <div className="float-node node-api"><Server size={16} /><span>Scalable systems</span></div>
+      <div className="float-node node-edge"><Cpu size={16} /><span>Edge computing</span></div>
+      <div className="float-node node-ai"><Sparkles size={16} /><span>AI & emerging tech</span></div>
+      <div className="float-node node-data"><Database size={16} /><span>Reliable infrastructure</span></div>
+      <div className="visual-caption"><span className="live-dot" /> SYSTEMS IN MOTION <span>·</span> 01 / 04</div>
+    </div>
+  );
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return <div className="section-label"><span />{children}</div>;
+}
 
 export function Home() {
   return (
-    <div className="min-h-screen pt-16">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          <motion.div
-            animate={{
-              scale: [1, 1.2, 1],
-              rotate: [0, 90, 0],
-            }}
-            transition={{
-              duration: 20,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="absolute top-1/4 -right-48 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
-          />
-          <motion.div
-            animate={{
-              scale: [1, 1.3, 1],
-              rotate: [0, -90, 0],
-            }}
-            transition={{
-              duration: 25,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="absolute -bottom-48 -left-48 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"
-          />
+    <div className="portfolio-home">
+      <section className="hero-section" id="home">
+        <div className="hero-glow" />
+        <div className="container hero-grid">
+          <motion.div className="hero-copy" initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }}>
+            <div className="eyebrow"><span className="live-dot" /> OPEN TO INTERESTING ENGINEERING PROBLEMS</div>
+            <p className="hero-kicker">SOFTWARE ENGINEER <span> / </span> BACKEND & DISTRIBUTED SYSTEMS</p>
+            <h1>I build systems.<br />I explore technology.<br /><em>I engineer what comes next.</em></h1>
+            <p className="hero-description">I’m Karan Hassan Balarama — a software engineer who enjoys turning complex problems into reliable, thoughtful systems. From backend architecture to emerging technology, I build with curiosity and purpose.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#work">Explore my work <ArrowUpRight size={17} /></a>
+              <a className="button button-quiet" href="#contact">Get in touch <ArrowRight size={16} /></a>
+            </div>
+            <div className="hero-socials">
+              <a href="https://github.com/karandevang" target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>
+              <a href="https://www.linkedin.com/in/karanhb/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a>
+              <a href="https://raw.githubusercontent.com/karandevang/my_portfolio/main/src/imports/pasted_text/karan-resume.md" target="_blank" rel="noreferrer"><ArrowDownRight size={17} /> Resume</a>
+            </div>
+          </motion.div>
+          <motion.div className="hero-art" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: .15 }}>
+            <NetworkVisual />
+          </motion.div>
         </div>
+        <div className="hero-bottom container"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>LOWELL, MA · USA</span></div>
+      </section>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="inline-block px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full mb-6"
-              >
-                <span className="text-blue-400">👋 Welcome to my portfolio</span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="text-5xl md:text-7xl mb-6"
-              >
-                Hi, I'm{" "}
-                <span className="bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                  Karan Hassan Balarama
-                </span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="text-xl md:text-2xl text-slate-300 mb-8"
-              >
-                Full-Stack Software Engineer & ML Enthusiast
-              </motion.p>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="text-lg text-slate-400 mb-10"
-              >
-                With ~3 years of experience building scalable applications using C#/.NET, Java, and modern web technologies.
-                Currently pursuing M.S. in Computer Science at UMass Lowell, exploring the intersection of AI/ML and distributed systems.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                className="flex flex-wrap gap-4"
-              >
-                <Link
-                  to="/projects"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg hover:shadow-lg hover:shadow-blue-500/50 transition-all group"
-                >
-                  View My Work
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-slate-800 rounded-lg hover:bg-slate-700 transition-colors"
-                >
-                  Get In Touch
-                </Link>
-              </motion.div>
-
-              {/* Social Links */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7 }}
-                className="flex gap-4 mt-10"
-              >
-                <a
-                  href="https://github.com/karandevang"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 flex items-center justify-center bg-slate-800 rounded-lg hover:bg-slate-700 hover:text-blue-400 transition-colors"
-                >
-                  <Github className="w-5 h-5" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/karanhb/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 flex items-center justify-center bg-slate-800 rounded-lg hover:bg-slate-700 hover:text-blue-400 transition-colors"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </a>
-                <a
-                  href="mailto:karanhbkeerthi@gmail.com"
-                  className="w-12 h-12 flex items-center justify-center bg-slate-800 rounded-lg hover:bg-slate-700 hover:text-blue-400 transition-colors"
-                >
-                  <Mail className="w-5 h-5" />
-                </a>
-              </motion.div>
-            </motion.div>
-
-            {/* Right Content - Image */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative"
-            >
-              <div className="relative rounded-2xl overflow-hidden border border-slate-800">
-                <img
-                  src="https://images.unsplash.com/photo-1597239451147-f163967b8581?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzb2Z0d2FyZSUyMGVuZ2luZWVyJTIwY29kaW5nJTIwd29ya3NwYWNlfGVufDF8fHx8MTc3MzUwMDUzNHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                  alt="Workspace"
-                  className="w-full h-auto"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
-              </div>
-
-              {/* Floating Stats Cards */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1 }}
-                className="absolute -bottom-6 -left-6 bg-slate-800/90 backdrop-blur-lg border border-slate-700 rounded-xl p-4 shadow-xl"
-              >
-                <div className="text-3xl mb-1 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-                  12+
-                </div>
-                <div className="text-sm text-slate-400">Projects Completed</div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.2 }}
-                className="absolute -top-6 -right-6 bg-slate-800/90 backdrop-blur-lg border border-slate-700 rounded-xl p-4 shadow-xl"
-              >
-                <div className="text-3xl mb-1 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-                  3+
-                </div>
-                <div className="text-sm text-slate-400">Years Experience</div>
-              </motion.div>
-            </motion.div>
+      <section className="philosophy-section section-pad">
+        <div className="container">
+          <motion.div {...fadeUp} className="section-heading">
+            <SectionLabel>THE WAY I THINK</SectionLabel>
+            <h2>Engineering is more than<br /><span>writing code.</span></h2>
+            <p>Good software starts with the right questions — and gets better with every iteration.</p>
+          </motion.div>
+          <div className="philosophy-grid">
+            {philosophy.map((item, i) => {
+              const Icon = item.icon;
+              return <motion.article {...fadeUp} transition={{ ...fadeUp.transition, delay: i * .1 }} className="philosophy-card" key={item.number}>
+                <div className="card-topline"><span>{item.number} / 03</span><Icon size={21} /></div>
+                <h3>{item.title}</h3><p>{item.copy}</p><div className="card-corner" />
+              </motion.article>;
+            })}
           </div>
         </div>
       </section>
 
-      {/* Skills Preview Section */}
-      <section className="py-20 bg-slate-900/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-4xl mb-4">
-              Tech Stack
-            </h2>
-            <p className="text-slate-400 text-lg">
-              Technologies I work with
-            </p>
+      <section className="work-section section-pad" id="work">
+        <div className="container">
+          <motion.div {...fadeUp} className="section-heading heading-row">
+            <div><SectionLabel>SELECTED ENGINEERING</SectionLabel><h2>Things I’ve <span>built.</span></h2></div>
+            <a className="text-link" href="/projects">View all projects <ArrowUpRight size={16} /></a>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"
-          >
-            {[
-              "Java", "Python", "C#", "TypeScript",
-              "React", "Angular", ".NET Core", "Spring Boot",
-              "PostgreSQL", "MongoDB", "AWS", "Azure",
-              "Docker", "Git", "PyTorch", "TensorFlow",
-              "FastAPI", "Node.js", "Kubernetes", "BERT",
-              "Go", "Kotlin", "TFLite", "Salesforce"
-            ].map((skill, index) => (
-              <motion.div
-                key={skill}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                whileHover={{ scale: 1.05 }}
-                className="bg-slate-800/50 backdrop-blur border border-slate-700 rounded-xl p-6 text-center hover:border-blue-500/50 transition-colors"
-              >
-                <div className="text-lg">{skill}</div>
-              </motion.div>
-            ))}
-          </motion.div>
+          <div className="project-grid">
+            <motion.article {...fadeUp} className="project-card project-depin">
+              <div className="project-art depin-art">
+                <div className="art-label">01 — DISTRIBUTED COMPUTE</div>
+                <div className="depin-network"><div className="depin-hub"><Cpu size={27} /><b>DEPIN</b><small>task coordinator</small></div><span className="depin-device d1"><Smartphone /></span><span className="depin-device d2"><Smartphone /></span><span className="depin-device d3"><Smartphone /></span><span className="depin-device d4"><Smartphone /></span><i className="depin-link l1"/><i className="depin-link l2"/><i className="depin-link l3"/><i className="depin-link l4"/></div>
+                <span className="art-foot">EDGE WORKERS <span>●</span> TASK ROUTING <span>●</span> INFERENCE</span>
+              </div>
+              <div className="project-content"><div className="project-meta"><span>PERSONAL PROJECT</span><span>2026 — PRESENT</span></div><h3>DepinDot</h3><p>A distributed AI computing marketplace that turns idle Android devices into edge workers for batch inference — exploring a more accessible model for compute.</p><div className="tag-row"><span>Go</span><span>Kotlin</span><span>TensorFlow Lite</span><span>PostgreSQL</span></div><a className="project-link" href="https://github.com/karandevang" target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={16}/></a></div>
+            </motion.article>
+            <motion.article {...fadeUp} className="project-card project-baker">
+              <div className="project-art baker-art">
+                <div className="art-label">02 — FULL-STACK PLATFORM</div>
+                <div className="baker-window"><div className="window-bar"><span/><span/><span/><small>BAKERSTACK / OPERATIONS</small></div><div className="baker-body"><div className="baker-side"><b>B.</b><i/><i/><i/><i/></div><div className="baker-main"><small>INVENTORY OVERVIEW</small><strong>Warehouse network</strong><div className="baker-stats"><i/><i/><i/></div><div className="baker-map"><span/><span/><span/><span/><b>●</b></div></div></div></div>
+                <span className="art-foot">B2B COMMERCE <span>●</span> GEOLOCATION <span>●</span> API DESIGN</span>
+              </div>
+              <div className="project-content"><div className="project-meta"><span>PERSONAL PROJECT</span><span>2026 — PRESENT</span></div><h3>BakerStack</h3><p>A B2B bakery-supply platform with a FastAPI backend, geospatial warehouse discovery, and a modern React experience designed around real operational workflows.</p><div className="tag-row"><span>FastAPI</span><span>React</span><span>PostgreSQL / PostGIS</span><span>SQLAlchemy</span></div><a className="project-link" href="https://github.com/karandevang" target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={16}/></a></div>
+            </motion.article>
+          </div>
+          <motion.div {...fadeUp} className="experience-strip"><div className="experience-icon"><Layers3 size={22}/></div><div><span>PROFESSIONAL EXPERIENCE</span><h3>Production systems. Real users. Measurable outcomes.</h3><p>Distributed notifications serving 500K+ users · 99.9% uptime SLA · event-driven services · enterprise integrations.</p></div><a href="/about" aria-label="Read about my experience"><ArrowUpRight/></a></motion.div>
         </div>
       </section>
+
+      <section className="explore-section section-pad" id="explore">
+        <div className="container explore-layout">
+          <motion.div {...fadeUp} className="explore-intro"><SectionLabel>ALWAYS IN MOTION</SectionLabel><h2>Curiosity keeps<br /><span>me building.</span></h2><p>My toolkit evolves with the problems I take on. Here’s how I think about the technologies around me — grounded in what I’ve built, what I’m learning, and what I want to understand next.</p><div className="radar"><div className="radar-ring r1"/><div className="radar-ring r2"/><div className="radar-ring r3"/><div className="radar-cross x1"/><div className="radar-cross x2"/><span className="radar-point p1"/><span className="radar-point p2"/><span className="radar-point p3"/><span className="radar-point p4"/><span className="radar-core"/></div><div className="radar-legend"><span><i className="legend-dot green"/> Hands-on</span><span><i className="legend-dot blue"/> Exploring</span><span><i className="legend-dot muted"/> Curious</span></div></motion.div>
+          <div className="explore-columns">
+            <motion.div {...fadeUp} className="explore-column"><div className="explore-number">01</div><h3>What I build with</h3><p>Tools I’ve used to ship software and solve production problems.</p><div className="explore-tags">{stack.map(x=><span key={x}>{x}</span>)}</div></motion.div>
+            <motion.div {...fadeUp} className="explore-column"><div className="explore-number blue">02</div><h3>What I’m exploring</h3><p>Areas I’m actively learning through experiments and projects.</p><ul>{exploring.map(x=><li key={x}><span className="list-dot blue-dot"/>{x}</li>)}</ul></motion.div>
+            <motion.div {...fadeUp} className="explore-column"><div className="explore-number muted">03</div><h3>What I’m curious about</h3><p>Ideas that keep me asking questions about the future of software.</p><ul>{curious.map(x=><li key={x}><span className="list-dot muted-dot"/>{x}</li>)}</ul></motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section className="journey-section section-pad" id="about">
+        <div className="container journey-layout">
+          <motion.div {...fadeUp} className="journey-main"><SectionLabel>THE PATH SO FAR</SectionLabel><h2>Learning by <span>building.</span></h2><p className="journey-lead">A few chapters in a journey shaped by curiosity, collaboration, and a steady appetite for difficult problems.</p>
+            <div className="timeline">{experience.map((item,i)=><div className="timeline-item" key={item.company+item.date}><div className="timeline-marker">{i===0?<span/>:null}</div><div className="timeline-date">{item.date}</div><div className="timeline-info"><h3>{item.role}</h3><b>{item.company}</b><p>{item.detail}</p></div></div>)}</div>
+          </motion.div>
+          <motion.aside {...fadeUp} className="about-card"><div className="about-visual"><div className="about-monogram">K<span>H</span></div><div className="about-orbit ao1"/><div className="about-orbit ao2"/><span className="about-coordinate">42°38' N / 71°19' W</span></div><div className="about-card-content"><SectionLabel>A LITTLE ABOUT ME</SectionLabel><h3>Engineer by craft.<br/><span>Explorer by nature.</span></h3><p>I’m drawn to the space where solid engineering meets new possibilities. I enjoy understanding how things work, building tools that make a difference, and learning whatever the next challenge demands.</p><div className="about-location"><MapPin size={15}/> Lowell, Massachusetts</div><a href="/about" className="text-link">More about me <ArrowUpRight size={16}/></a></div></motion.aside>
+        </div>
+      </section>
+
+      <section className="contact-section section-pad" id="contact">
+        <div className="container">
+          <motion.div {...fadeUp} className="contact-panel"><div className="contact-glow"/><div className="contact-content"><SectionLabel>HAVE SOMETHING IN MIND?</SectionLabel><h2>Have an interesting<br/><span>engineering problem?</span></h2><p>I’d love to hear about it. Let’s talk about systems, ideas, and what we could build next.</p><a className="button button-primary" href="mailto:karanhbkeerthi@gmail.com">Start a conversation <ArrowUpRight size={17}/></a></div><div className="contact-links"><a href="mailto:karanhbkeerthi@gmail.com"><Mail size={18}/><span><small>EMAIL</small>karanhbkeerthi@gmail.com</span><ArrowUpRight size={16}/></a><a href="https://www.linkedin.com/in/karanhb/" target="_blank" rel="noreferrer"><Linkedin size={18}/><span><small>LINKEDIN</small>Connect professionally</span><ArrowUpRight size={16}/></a><a href="https://github.com/karandevang" target="_blank" rel="noreferrer"><Github size={18}/><span><small>GITHUB</small>Explore my code</span><ArrowUpRight size={16}/></a></div></motion.div>
+        </div>
+      </section>
+      <footer className="site-footer"><div className="container footer-inner"><a href="#home" className="footer-brand"><span>K.</span> KARAN HASSAN BALARAMA</a><p>Designed with intention. Built with curiosity.</p><a href="#home">BACK TO TOP ↑</a></div></footer>
     </div>
   );
 }
