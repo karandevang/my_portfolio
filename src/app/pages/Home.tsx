@@ -1,8 +1,7 @@
 import { motion } from "motion/react";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
-  Cpu, Network, Workflow, Code2, Layers3, Sparkles, MapPin, ExternalLink,
-  Server, Database, Smartphone, Zap, Terminal, GitBranch, Globe2
+  Network, Workflow, Layers3, Sparkles, MapPin
 } from "lucide-react";
 
 const fadeUp = {
@@ -25,7 +24,7 @@ const experience = [
   { date: "AUG 2022 — JUL 2024", role: "Software Engineer", company: "SpurTree Technologies", detail: "Shipped distributed notification services and high-throughput .NET APIs for production systems." }
 ];
 
-const stack = ["Python", "Java", "C#", "Go", "TypeScript", "FastAPI", "Spring Boot", ".NET", "Kafka", "GCP Pub/Sub", "PostgreSQL", "Redis", "Docker", "Kubernetes"];
+const stack = ["Java", "Python", "C#", "JavaScript", "TypeScript", "SQL", "C++", "Go", "React", "Angular", ".NET Core", "FastAPI", "Spring Boot", "PostgreSQL", "MySQL", "MongoDB", "AWS", "Azure", "GCP Pub/Sub", "Docker"];
 const exploring = ["Distributed systems", "Edge AI", "On-device inference", "Event-driven architecture"];
 const curious = ["AI infrastructure", "Decentralized compute", "Robotics & automation", "Human-centered tools"];
 
