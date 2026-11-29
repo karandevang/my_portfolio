@@ -2,12 +2,12 @@ import { motion } from "motion/react";
 import { ArrowUpRight, BriefcaseBusiness, GraduationCap, Award, BookOpen, Code2, MapPin } from "lucide-react";
 
 const experience = [
-  { period: "SEP 2026 — PRESENT", role: "Associate Systems Analyst", company: "UMass Lowell", location: "Lowell, MA", detail: "Building and connecting enterprise workflows across .NET, DocuSign, Softdocs, and Salesforce." },
-  { period: "OCT 2025 — MAY 2026", role: "Enterprise Applications Intern", company: "UMass Lowell", location: "Lowell, MA", detail: "Integrated DocuSign e-signature workflows into C#/.NET backend systems, reducing manual document turnaround across 3+ administrative departments. Used Salesforce SOQL and Developer Console to create custom reports and metadata-driven dashboards." },
-  { period: "JUL — AUG 2025", role: "Full-Stack Developer", company: "Zero to 1", location: "Remote", detail: "Delivered Spring Boot, Angular, and PostgreSQL features with metadata-driven configuration. Built asynchronous GCP Pub/Sub processing and automated transactional email workflows with SendGrid." },
-  { period: "JAN — MAY 2025", role: "Graduate Teaching Assistant — Operating Systems", company: "UMass Lowell", location: "Lowell, MA", detail: "Supported 60+ students in labs and office hours covering process scheduling, memory management, synchronization, and concurrency in C, Go, and Linux." },
-  { period: "AUG 2022 — JUL 2024", role: "Software Engineer", company: "SpurTree Technologies Ltd", location: "Bangalore, India", detail: "Built C#/.NET MVC applications and REST APIs. Architected an Azure Service Bus microservice notification platform serving 500K+ users with a 99.9% uptime SLA; improved database performance and mentored 3 junior developers." },
-  { period: "MAR — JUN 2022", role: "MERN Stack Developer Intern", company: "Mindtree (L&T)", location: "Bangalore, India", detail: "Developed web applications with MongoDB, Express, React, and Node.js, focusing on query optimization, indexing, and front-end state management." }
+  { period: "SEP 2026 TO PRESENT", role: "Associate Systems Analyst", company: "UMass Lowell", location: "Lowell, MA", detail: "Building and connecting enterprise workflows across .NET, DocuSign, Softdocs, and Salesforce." },
+  { period: "OCT 2025 TO MAY 2026", role: "Enterprise Applications Intern", company: "UMass Lowell", location: "Lowell, MA", detail: "Integrated DocuSign e-signature workflows into C#/.NET backend systems, reducing manual document turnaround across 3+ administrative departments. Used Salesforce SOQL and Developer Console to create custom reports and metadata-driven dashboards." },
+  { period: "JUL TO AUG 2025", role: "Full-Stack Developer", company: "Zero to 1", location: "Remote", detail: "Delivered Spring Boot, Angular, and PostgreSQL features with metadata-driven configuration. Built asynchronous GCP Pub/Sub processing and automated transactional email workflows with SendGrid." },
+  { period: "JAN TO MAY 2025", role: "Graduate Teaching Assistant, Operating Systems", company: "UMass Lowell", location: "Lowell, MA", detail: "Supported 60+ students in labs and office hours covering process scheduling, memory management, synchronization, and concurrency in C, Go, and Linux." },
+  { period: "AUG 2022 TO JUL 2024", role: "Software Engineer, promoted to Line Manager", company: "SpurTree Technologies Ltd", location: "Bangalore, India", detail: "Built C#/.NET MVC applications and REST APIs. Architected an Azure Service Bus microservice notification platform serving 500K+ users with a 99.9% uptime SLA; cut database query latency by 20% and led a team of four developers." },
+  { period: "MAR TO JUN 2022", role: "MERN Stack Developer Intern", company: "Mindtree (L&T)", location: "Bangalore, India", detail: "Developed web applications with MongoDB, Express, React, and Node.js, focusing on query optimization, indexing, and front-end state management." }
 ];
 
 const skills = [
@@ -19,11 +19,12 @@ const skills = [
 
 const education = [
   { degree: "M.S. Computer Science", school: "University of Massachusetts Lowell", place: "Lowell, MA", period: "May 2026", detail: "Coursework: Algorithms, Operating Systems, AI, NLP, Optimization, Social Computing, and UI/UX." },
-  { degree: "B.S. Computer Science", school: "Malnad College of Engineering", place: "Hassan, India", period: "AUG 2022", detail: "Coursework: Object-Oriented Programming, AI, Machine Learning, and Relational Databases." }
+  { degree: "B.S. Computer Science", school: "Malnad College of Engineering", place: "Hassan, India", period: "Aug 2022", detail: "Coursework: Object-Oriented Programming, AI, Machine Learning, and Relational Databases." }
 ];
 
 const certifications = [
   { name: "Salesforce Certified Agentforce Specialist", issuer: "Salesforce", period: "2025" },
+  { name: "5-Day AI Agents Intensive", issuer: "Google · Kaggle", period: "" },
   { name: "Cloud Computing", issuer: "NPTEL", period: "APR 2021" },
   { name: "Programming in C", issuer: "NPTEL", period: "OCT 2020" }
 ];
@@ -69,7 +70,7 @@ export function About() {
         </div>
         <div className="portfolio-about-column">
           <div className="portfolio-about-heading"><div className="section-label"><span /> CERTIFICATIONS</div><h2>Knowledge <em>in practice.</em></h2></div>
-          {certifications.map(item => <article className="portfolio-certification" key={item.name}><Award size={17}/><div><h3>{item.name}</h3><p>{item.issuer} · {item.period}</p></div></article>)}
+          {certifications.map(item => <article className="portfolio-certification" key={item.name}><Award size={17}/><div><h3>{item.name}</h3><p>{[item.issuer, item.period].filter(Boolean).join(" · ")}</p></div></article>)}
           <div className="portfolio-publication"><BookOpen size={18}/><div><span>PUBLICATION</span><h3>Scene Understanding Using IoT</h3><p>International Journal of Innovative Research in Computer and Communication Engineering. Computer vision and CNN-based weather-scene understanding connected to Arduino hardware.</p><a href="https://lnkd.in/g6YJTBJv" target="_blank" rel="noreferrer">View publication <ArrowUpRight size={14}/></a></div></div>
         </div>
       </section>

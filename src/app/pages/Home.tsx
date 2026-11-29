@@ -8,13 +8,13 @@ import { LINKS } from "../links";
 const philosophy = [
   { n: "01", Icon: Box, title: ["Think Beyond", "the Code"], copy: "I enjoy understanding the architecture behind software: how components communicate, how systems scale." },
   { n: "02", Icon: Zap, title: ["Build to Solve", "Problems"], copy: "Technology is a tool, not an identity. I enjoy selecting the right tools and turning complex ideas into solutions." },
-  { n: "03", Icon: Rocket, title: ["Never Stop", "Exploring"], copy: "Software evolves constantly. I believe in staying curious, learning new technologies, and adapting to what's next." },
+  { n: "03", Icon: Rocket, title: ["Never Stop", "Exploring"], copy: "Software evolves constantly. I believe in staying curious, learning new technologies, and adapting to what’s next." },
 ];
 
 const radarColumns = [
   { tone: "g", title: "What I Build With", rows: ["Python • Go • Java • C#", "FastAPI • Spring Boot", "PostgreSQL • Kubernetes"] },
-  { tone: "b", title: "What I'm Exploring", rows: ["AI Agents • LLMs", "Edge Computing", "Robotics Software"] },
-  { tone: "p", title: "What I'm Curious About", rows: ["Autonomous Systems", "Next-Gen Computing", "Intelligent Infrastructure"] },
+  { tone: "b", title: "What I’m Exploring", rows: ["AI Agents • LLMs", "Edge Computing", "Robotics Software"] },
+  { tone: "p", title: "What I’m Curious About", rows: ["Autonomous Systems", "Next-Gen Computing", "Intelligent Infrastructure"] },
 ];
 
 const timeline = [
@@ -102,7 +102,7 @@ export function Home() {
             <article className="project">
               <div className="project-copy">
                 <p className="project-cat">Distributed Systems</p>
-                <h3>DEPinDot</h3>
+                <h3>DepinDot</h3>
                 <p className="project-text">An edge inference platform that transforms idle Android devices into compute workers.</p>
                 <p className="project-tech"><b>Tech:</b> Go • Kotlin • Android • TensorFlow Lite</p>
                 <Link className="project-link" to="/projects">Learn More <ArrowRight size={14} /></Link>
@@ -113,7 +113,7 @@ export function Home() {
               <div className="project-copy">
                 <p className="project-cat">Full-Stack • Geospatial</p>
                 <h3>BakerStack</h3>
-                <p className="project-text">A bakery supply chain platform for inventory, logistics and delivery management.</p>
+                <p className="project-text">A bakery supply chain platform for inventory, logistics, and delivery management.</p>
                 <p className="project-tech"><b>Tech:</b> Python • React • PostgreSQL</p>
                 <Link className="project-link" to="/projects">Learn More <ArrowRight size={14} /></Link>
               </div>
@@ -168,7 +168,7 @@ export function Home() {
             <div className="about-copy">
               <Label>ABOUT ME</Label>
               <h2 className="h-title">The person behind<br />the systems.</h2>
-              <p className="h-text">I have always been fascinated by how things work beneath the surface. My journey has taken me through backend systems, distributed computing, and emerging technologies, and I'm just getting started.</p>
+              <p className="h-text">I have always been fascinated by how things work beneath the surface. My journey has taken me through backend systems, distributed computing, and emerging technologies, and I’m just getting started.</p>
               <Link className="pill pill-line pill-sm" to="/about">Learn More About Me <ArrowRight size={14} /></Link>
             </div>
             <Portrait />
@@ -185,7 +185,7 @@ export function Home() {
           </svg>
           <div className="contact-copy">
             <h2>Have an interesting engineering problem?</h2>
-            <p>I'm always interested in exploring new ideas, building meaningful software,<br />and connecting with people who are passionate about technology.</p>
+            <p>I’m always interested in exploring new ideas, building meaningful software,<br />and connecting with people who are passionate about technology.</p>
           </div>
           <div className="contact-actions">
             <a className="cbtn" href={`mailto:${LINKS.email}`}><Mail size={18} /> Email Me</a>

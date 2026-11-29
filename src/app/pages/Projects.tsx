@@ -1,17 +1,18 @@
 import { motion } from "motion/react";
 import { ArrowUpRight, Github, Award, Cpu, BrainCircuit, Activity, Camera } from "lucide-react";
 
-type Project = { title: string; subtitle: string; description: string; image: string; alt: string; tags: string[]; period: string; recognition?: string; icon: typeof Cpu; featured?: boolean };
+type Project = { title: string; subtitle: string; description: string; image: string; alt: string; tags: string[]; period: string; recognition?: string; icon: typeof Cpu; featured?: boolean; repo?: string };
 
 const projects: Project[] = [
   {
     title: "DepinDot",
     subtitle: "Distributed AI computing marketplace",
-    description: "A two-sided computing marketplace built around idle Android devices as edge workers. The Go backend handles WebSocket task routing, JWT authentication, and PostgreSQL persistence; the Android worker app uses Kotlin and TensorFlow Lite for on-device MiniLM inference with Green-Zone scheduling.",
+    description: "A two-sided computing marketplace built around idle Android devices as edge workers. The Go backend hands out tasks over REST with timed leases, requeues work when a phone drops off, and stores everything in PostgreSQL; the Android worker app uses Kotlin and TensorFlow Lite for on-device inference with Green-Zone scheduling.",
     image: "https://images.unsplash.com/photo-1664526937033-fe2c11f1be25?auto=format&fit=crop&w=1400&q=85",
     alt: "Abstract connected computing infrastructure",
-    tags: ["Go", "Kotlin", "Android", "TensorFlow Lite", "PostgreSQL", "WebSocket"],
-    period: "2026 — Present",
+    tags: ["Go", "Gin", "Kotlin", "Android", "TensorFlow Lite", "PostgreSQL"],
+    repo: "https://github.com/karandevang/depindot-backend",
+    period: "2026 to Present",
     recognition: "Semi-finalist · DifferenceMaker $50K Challenge · Apr 2026",
     icon: Cpu,
     featured: true
@@ -23,7 +24,7 @@ const projects: Project[] = [
     image: "https://images.unsplash.com/photo-1620039423210-439be0d2b3cd?auto=format&fit=crop&w=1400&q=85",
     alt: "Bakery production and supply operations",
     tags: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Tailwind CSS", "Radix UI"],
-    period: "2026 — Present",
+    period: "2026 to Present",
     icon: Activity,
     featured: true
   },
@@ -38,7 +39,7 @@ const projects: Project[] = [
     icon: BrainCircuit
   },
   {
-    title: "Causal Inference — Antidepressants & COVID-19",
+    title: "Causal Inference: Antidepressants & COVID-19",
     subtitle: "Observational data and treatment-effect estimation",
     description: "Applied backdoor adjustment and propensity score matching to estimate average treatment effects using observational health data. Generated Word2Vec embeddings for SNOMED condition codes and conducted sensitivity analysis to validate the robustness of causal estimates.",
     image: "https://images.unsplash.com/photo-1717501219263-9aa2d6a768d0?auto=format&fit=crop&w=1200&q=85",
@@ -82,8 +83,8 @@ function ProjectCard({ project, index }: { project: typeof projects[number]; ind
         <p>{project.description}</p>
         {project.recognition && <div className="portfolio-project-recognition"><Award size={15} />{project.recognition}</div>}
         <div className="portfolio-project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-        <a className="portfolio-project-link" href="https://github.com/karandevang" target="_blank" rel="noreferrer">
-          <Github size={16} /> Explore GitHub profile <ArrowUpRight size={15} />
+        <a className="portfolio-project-link" href={project.repo ?? "https://github.com/karandevang"} target="_blank" rel="noreferrer">
+          <Github size={16} /> {project.repo ? "View the code on GitHub" : "Explore GitHub profile"} <ArrowUpRight size={15} />
         </a>
       </div>
     </motion.article>
@@ -97,7 +98,7 @@ export function Projects() {
         <div className="container">
           <div className="section-label"><span /> SELECTED WORK & RESEARCH</div>
           <h1>Ideas made <em>tangible.</em></h1>
-          <p>Projects across distributed computing, full-stack product engineering, machine learning, and connected devices — each one an opportunity to learn by building.</p>
+          <p>Projects across distributed computing, full-stack product engineering, machine learning, and connected devices. Each one is an opportunity to learn by building.</p>
           <div className="portfolio-projects-stats">
             <span><b>05</b> PROJECTS</span><span><b>04</b> DOMAINS</span><span><b>01</b> PUBLICATION</span>
           </div>
