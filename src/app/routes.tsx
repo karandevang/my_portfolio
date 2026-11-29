@@ -4,6 +4,7 @@ import { About } from "./pages/About";
 import { Projects } from "./pages/Projects";
 import { Contact } from "./pages/Contact";
 import { Layout } from "./components/Layout";
+import { Journal } from "./pages/Journal";
 
 export const router = createBrowserRouter([
   {
@@ -14,6 +15,7 @@ export const router = createBrowserRouter([
       { path: "about", Component: About },
       { path: "projects", Component: Projects },
       { path: "contact", Component: Contact },
+      { path: "journal", Component: Journal },
     ],
   },
 ], { basename: import.meta.env.BASE_URL.replace(/\/$/, "") });
