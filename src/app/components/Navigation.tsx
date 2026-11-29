@@ -7,25 +7,34 @@ import { LINKS } from "../links";
 const items = [
   { label: "Home", hash: "home" },
   { label: "Work", hash: "work" },
-  { label: "About", hash: "about" },
+  { label: "About", to: "/about" },
   { label: "Explore", hash: "explore" },
   { label: "Journal", to: "/journal" },
-  { label: "Contact", hash: "contact" },
+  { label: "Contact", to: "/contact" },
 ];
 
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState("home");
   useEffect(() => {
     if (!enabled) return;
-    const ids = ["home", "philosophy", "work", "explore", "about", "contact"];
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) setActive(e.target.id === "philosophy" ? "home" : e.target.id);
-      }),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-    return () => io.disconnect();
+    // Highlight the last homepage section whose top has passed just below the nav bar.
+    // About and Contact have their own pages, so their homepage sections highlight nothing.
+    const map: [string, string][] = [["home", "home"], ["philosophy", "home"], ["work", "work"], ["explore", "explore"], ["about", ""], ["contact", ""]];
+    const update = () => {
+      let current = "home";
+      for (const [id, nav] of map) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 120) current = nav;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [enabled]);
   return active;
 }

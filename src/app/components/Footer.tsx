@@ -2,7 +2,8 @@ import { Link, useLocation } from "react-router";
 import { ArrowUp } from "lucide-react";
 import { Logo } from "./Logo";
 
-const items = [["Home", "home"], ["Work", "work"], ["About", "about"], ["Explore", "explore"], ["Journal", ""], ["Contact", "contact"]];
+// Entries starting with "/" are separate pages; the rest are homepage sections.
+const items = [["Home", "home"], ["Work", "work"], ["About", "/about"], ["Explore", "explore"], ["Journal", "/journal"], ["Contact", "/contact"]];
 
 export function Footer() {
   const { pathname } = useLocation();
@@ -18,7 +19,7 @@ export function Footer() {
         </div>
         <nav className="foot-links" aria-label="Footer">
           {items.map(([label, hash]) =>
-            !hash ? <Link key={label} to="/journal">{label}</Link>
+            hash.startsWith("/") ? <Link key={label} to={hash}>{label}</Link>
               : onHome ? <a key={label} href={`#${hash}`}>{label}</a>
               : <Link key={label} to={{ pathname: "/", hash: `#${hash}` }}>{label}</Link>
           )}
