@@ -64,7 +64,7 @@ export function Navigation() {
         <div className="nav-right">
           <a href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={20} /></a>
           <a href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={20} /></a>
-          <a className="nav-resume" href={LINKS.resume} target="_blank" rel="noreferrer">Resume <Download size={15} /></a>
+          <a className="nav-resume" href={LINKS.resume} download={LINKS.resumeFile}>Resume <Download size={15} /></a>
         </div>
         <button className="nav-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -76,7 +76,7 @@ export function Navigation() {
           <div className="nav-mobile-row">
             <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href={LINKS.resume} target="_blank" rel="noreferrer">Resume</a>
+            <a href={LINKS.resume} download={LINKS.resumeFile}>Resume</a>
           </div>
         </div>
       )}
