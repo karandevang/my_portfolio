@@ -1,155 +1,200 @@
-import { motion } from "motion/react";
-import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
-  Network, Workflow, Layers3, Sparkles, MapPin
-} from "lucide-react";
-
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.18 },
-  transition: { duration: 0.65, ease: "easeOut" as const }
-};
+import { useState } from "react";
+import { Link } from "react-router";
+import { ArrowRight, ArrowDown, Download, Box, Zap, Rocket, Mail, Github, Linkedin } from "lucide-react";
+import { HeroVisual } from "../components/HeroVisual";
+import { DepinArt, BakerArt, TechRadar } from "../components/HomeArt";
+import { LINKS } from "../links";
 
 const philosophy = [
-  { icon: Network, number: "01", title: "Think beyond the code", copy: "I look at the whole system: how components communicate, where bottlenecks form, and what happens when things fail." },
-  { icon: Workflow, number: "02", title: "Build to solve problems", copy: "Technology is a tool. I care about useful outcomes, thoughtful trade-offs, and software that works in the real world." },
-  { icon: Sparkles, number: "03", title: "Never stop exploring", copy: "I stay curious across backend engineering, distributed computing, edge AI, and the ideas shaping what comes next." }
+  { n: "01", Icon: Box, title: ["Think Beyond", "the Code"], copy: "I enjoy understanding the architecture behind software: how components communicate, how systems scale." },
+  { n: "02", Icon: Zap, title: ["Build to Solve", "Problems"], copy: "Technology is a tool, not an identity. I enjoy selecting the right tools and turning complex ideas into solutions." },
+  { n: "03", Icon: Rocket, title: ["Never Stop", "Exploring"], copy: "Software evolves constantly. I believe in staying curious, learning new technologies, and adapting to what's next." },
 ];
 
-const experience = [
-  { date: "SEP 2026 — NOW", role: "Associate Systems Analyst", company: "UMass Lowell", detail: "Building and connecting enterprise workflows across .NET, DocuSign, Softdocs and Salesforce." },
-  { date: "OCT 2025 — MAY 2026", role: "Enterprise Applications Intern", company: "UMass Lowell", detail: "Automated document reconciliation and supported enterprise application integrations." },
-  { date: "JUN — AUG 2025", role: "Full-Stack Developer", company: "Zero to 1", detail: "Built asynchronous event pipelines and metadata-driven product experiences." },
-  { date: "AUG 2022 — JUL 2024", role: "Software Engineer", company: "SpurTree Technologies", detail: "Shipped distributed notification services and high-throughput .NET APIs for production systems." }
+const radarColumns = [
+  { tone: "g", title: "What I Build With", rows: ["Python • Go • Java • C#", "FastAPI • Spring Boot", "PostgreSQL • Kubernetes"] },
+  { tone: "b", title: "What I'm Exploring", rows: ["AI Agents • LLMs", "Edge Computing", "Robotics Software"] },
+  { tone: "p", title: "What I'm Curious About", rows: ["Autonomous Systems", "Next-Gen Computing", "Intelligent Infrastructure"] },
 ];
 
-const stack = ["Java", "Python", "C#", "JavaScript", "TypeScript", "SQL", "C++", "Go", "React", "Angular", ".NET Core", "FastAPI", "Spring Boot", "PostgreSQL", "MySQL", "MongoDB", "AWS", "Azure", "GCP Pub/Sub", "Docker"];
-const exploring = ["Distributed systems", "Edge AI", "On-device inference", "Event-driven architecture"];
-const curious = ["AI infrastructure", "Decentralized compute", "Robotics & automation", "Human-centered tools"];
+const timeline = [
+  { when: "Sep 2026 to Present", org: "UMass Lowell", role: "Associate Systems Analyst" },
+  { when: "May 2026", org: "UMass Lowell", role: "MS in Computer Science" },
+  { when: "Oct 2025 to May 2026", org: "UMass Lowell", role: "Enterprise Applications Intern" },
+];
 
-function NetworkVisual() {
-  return (
-    <figure className="network-visual hero-photo">
-      <img
-        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=85"
-        alt="Illuminated server racks representing scalable computing infrastructure"
-        fetchPriority="high"
-      />
-      <div className="hero-photo-overlay" />
-      <figcaption className="hero-photo-caption">
-        <span className="live-dot" /> BUILDING RELIABLE SYSTEMS <span>·</span> BACKEND / CLOUD / EDGE
-      </figcaption>
-    </figure>
-  );
+function Label({ children }: { children: string }) {
+  return <p className="h-label">// {children}</p>;
 }
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div className="section-label"><span />{children}</div>;
+
+function Portrait() {
+  // Photo lives at public/portrait.webp (transparent cutout). Falls back to a monogram if missing.
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="portrait">
+      <span className="portrait-stripe s1" /><span className="portrait-stripe s2" /><span className="portrait-stripe s3" />
+      {failed ? (
+        <div className="portrait-fallback" aria-hidden="true">KB</div>
+      ) : (
+        <img src={`${import.meta.env.BASE_URL}portrait.webp`} alt="Karan Hassan Balarama" onError={() => setFailed(true)} />
+      )}
+    </div>
+  );
 }
 
 export function Home() {
   return (
-    <div className="portfolio-home">
-      <section className="hero-section" id="home">
-        <div className="hero-glow" />
-        <div className="container hero-grid">
-          <motion.div className="hero-copy" initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }}>
-            <div className="eyebrow"><span className="live-dot" /> OPEN TO INTERESTING ENGINEERING PROBLEMS</div>
-            <p className="hero-kicker">SOFTWARE ENGINEER <span> / </span> BACKEND & DISTRIBUTED SYSTEMS</p>
-            <h1>I build systems.<br />I explore technology.<br /><em>I engineer what comes next.</em></h1>
-            <p className="hero-description">I’m Karan Hassan Balarama — a software engineer who enjoys turning complex problems into reliable, thoughtful systems. From backend architecture to emerging technology, I build with curiosity and purpose.</p>
+    <div className="home">
+      {/* HERO */}
+      <section className="hero" id="home">
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <p className="hero-kicker">&gt; Software Engineer</p>
+            <h1 className="hero-title">
+              <span>I build systems.</span>
+              <span>I explore technology.</span>
+              <span className="accent">I engineer what comes next.</span>
+            </h1>
+            <p className="hero-sub">Software Engineer | Backend &amp; Distributed Systems</p>
+            <p className="hero-text">Passionate about building reliable software, understanding complex systems, and exploring technologies that push engineering forward.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">Explore my work <ArrowUpRight size={17} /></a>
-              <a className="button button-quiet" href="#contact">Get in touch <ArrowRight size={16} /></a>
+              <a className="pill pill-solid" href="#work">Explore My Work <ArrowRight size={16} /></a>
+              <a className="pill pill-line" href="#contact">Get in Touch</a>
+              <a className="pill pill-text" href={LINKS.resume} target="_blank" rel="noreferrer">Download Resume <Download size={16} /></a>
             </div>
-            <div className="hero-socials">
-              <a href="https://github.com/karandevang" target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>
-              <a href="https://www.linkedin.com/in/karanhb/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a>
-              <a href="https://raw.githubusercontent.com/karandevang/my_portfolio/main/src/imports/pasted_text/karan-resume.md" target="_blank" rel="noreferrer"><ArrowDownRight size={17} /> Resume</a>
+          </div>
+          <HeroVisual />
+        </div>
+        <a className="scroll-cue" href="#philosophy">Scroll to explore <ArrowDown size={14} /></a>
+      </section>
+
+      {/* PHILOSOPHY */}
+      <section className="band" id="philosophy">
+        <div className="wrap split">
+          <div className="split-intro">
+            <Label>ENGINEERING PHILOSOPHY</Label>
+            <h2 className="h-title">How I think<br />about <span className="accent">engineering.</span></h2>
+            <p className="h-text">A systems thinker. A problem solver. A lifelong learner.<br />I approach technology with curiosity, build with purpose, and never stop exploring.</p>
+            <span className="h-rule" />
+          </div>
+          <div className="pillars">
+            {philosophy.map(({ n, Icon, title, copy }) => (
+              <article key={n} className="pillar">
+                <div className="pillar-top"><span className="pillar-n">{n}</span><Icon size={28} strokeWidth={1.6} /></div>
+                <h3>{title[0]}<br />{title[1]}</h3>
+                <p>{copy}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section className="band" id="work">
+        <div className="wrap split">
+          <div className="split-intro">
+            <Label>FEATURED PROJECTS</Label>
+            <h2 className="h-title">Engineering<br />in <span className="accent">action.</span></h2>
+            <p className="h-text">Real-world systems, thoughtful<br />design, and scalable solutions.</p>
+            <Link className="pill pill-line pill-sm" to="/projects">View All Projects <ArrowRight size={14} /></Link>
+          </div>
+          <div className="projects">
+            <article className="project">
+              <div className="project-copy">
+                <p className="project-cat">Distributed Systems</p>
+                <h3>DEPinDot</h3>
+                <p className="project-text">An edge inference platform that transforms idle Android devices into compute workers.</p>
+                <p className="project-tech"><b>Tech:</b> Go • Kotlin • Android • TensorFlow Lite</p>
+                <Link className="project-link" to="/projects">Learn More <ArrowRight size={14} /></Link>
+              </div>
+              <DepinArt />
+            </article>
+            <article className="project">
+              <div className="project-copy">
+                <p className="project-cat">Full-Stack • Geospatial</p>
+                <h3>BakerStack</h3>
+                <p className="project-text">A bakery supply chain platform for inventory, logistics and delivery management.</p>
+                <p className="project-tech"><b>Tech:</b> Python • React • PostgreSQL</p>
+                <Link className="project-link" to="/projects">Learn More <ArrowRight size={14} /></Link>
+              </div>
+              <BakerArt />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* TECH EXPLORATION */}
+      <section className="band" id="explore">
+        <div className="wrap tech">
+          <div className="split-intro">
+            <Label>TECH EXPLORATION</Label>
+            <h2 className="h-title">Beyond the<br />current <span className="accent">stack.</span></h2>
+            <p className="h-text">A curious engineer, always exploring<br />new technologies and possibilities.</p>
+            <Link className="pill pill-line pill-sm" to="/about">Explore My Tech Radar <ArrowRight size={14} /></Link>
+          </div>
+          <TechRadar />
+          <div className="radar-cols">
+            {radarColumns.map((c) => (
+              <div key={c.title} className={`radar-col tone-${c.tone}`}>
+                <h3><span className="dot" />{c.title}</h3>
+                <ul>{c.rows.map((r) => <li key={r}>{r}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* JOURNEY + ABOUT */}
+      <section className="band band-duo" id="about">
+        <div className="wrap duo">
+          <div className="duo-journey">
+            <div className="split-intro">
+              <Label>MY JOURNEY</Label>
+              <h2 className="h-title">My engineering<br /><span className="accent">journey.</span></h2>
+              <p className="h-text">Continuous learning. Growing impact.</p>
+              <Link className="pill pill-line pill-sm" to="/about">View Full Timeline <ArrowRight size={14} /></Link>
             </div>
-          </motion.div>
-          <motion.div className="hero-art" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: .15 }}>
-            <NetworkVisual />
-          </motion.div>
-        </div>
-        <div className="hero-bottom container"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>LOWELL, MA · USA</span></div>
-      </section>
-
-      <section className="philosophy-section section-pad">
-        <div className="container">
-          <motion.div {...fadeUp} className="section-heading">
-            <SectionLabel>THE WAY I THINK</SectionLabel>
-            <h2>Engineering is more than<br /><span>writing code.</span></h2>
-            <p>Good software starts with the right questions — and gets better with every iteration.</p>
-          </motion.div>
-          <div className="philosophy-grid">
-            {philosophy.map((item, i) => {
-              const Icon = item.icon;
-              return <motion.article {...fadeUp} transition={{ ...fadeUp.transition, delay: i * .1 }} className="philosophy-card" key={item.number}>
-                <div className="card-topline"><span>{item.number} / 03</span><Icon size={21} /></div>
-                <h3>{item.title}</h3><p>{item.copy}</p><div className="card-corner" />
-              </motion.article>;
-            })}
+            <ol className="tl">
+              {timeline.map((t) => (
+                <li key={t.when + t.role}>
+                  <p className="tl-when">{t.when}</p>
+                  <p className="tl-org">{t.org}</p>
+                  <p className="tl-role">{t.role}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="duo-about">
+            <div className="about-copy">
+              <Label>ABOUT ME</Label>
+              <h2 className="h-title">The person behind<br />the systems.</h2>
+              <p className="h-text">I have always been fascinated by how things work beneath the surface. My journey has taken me through backend systems, distributed computing, and emerging technologies, and I'm just getting started.</p>
+              <Link className="pill pill-line pill-sm" to="/about">Learn More About Me <ArrowRight size={14} /></Link>
+            </div>
+            <Portrait />
           </div>
         </div>
       </section>
 
-      <section className="work-section section-pad" id="work">
-        <div className="container">
-          <motion.div {...fadeUp} className="section-heading heading-row">
-            <div><SectionLabel>SELECTED ENGINEERING</SectionLabel><h2>Things I’ve <span>built.</span></h2></div>
-            <a className="text-link" href="/projects">View all projects <ArrowUpRight size={16} /></a>
-          </motion.div>
-          <div className="project-grid">
-            <motion.article {...fadeUp} className="project-card project-depin">
-              <div className="project-art project-photo depin-photo">
-                <img src="https://images.unsplash.com/photo-1664526937033-fe2c11f1be25?auto=format&fit=crop&w=1200&q=85" alt="Connected computing nodes illustrating distributed AI workloads" loading="lazy" />
-                <div className="project-photo-shade" />
-                <div className="art-label">01 — DISTRIBUTED COMPUTE</div>
-                <span className="art-foot">EDGE WORKERS <span>●</span> TASK ROUTING <span>●</span> INFERENCE</span>
-              </div>
-              <div className="project-content"><div className="project-meta"><span>PERSONAL PROJECT</span><span>2026 — PRESENT</span></div><h3>DepinDot</h3><p>A distributed AI computing marketplace that turns idle Android devices into edge workers for batch inference — exploring a more accessible model for compute.</p><div className="tag-row"><span>Go</span><span>Kotlin</span><span>TensorFlow Lite</span><span>PostgreSQL</span></div><a className="project-link" href="https://github.com/karandevang" target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={16}/></a></div>
-            </motion.article>
-            <motion.article {...fadeUp} className="project-card project-baker">
-              <div className="project-art project-photo baker-photo">
-                <img src="https://images.unsplash.com/photo-1620039423210-439be0d2b3cd?auto=format&fit=crop&w=1200&q=85" alt="Bakery production and supply operations" loading="lazy" />
-                <div className="project-photo-shade" />
-                <div className="art-label">02 — FULL-STACK PLATFORM</div>
-                <span className="art-foot">B2B COMMERCE <span>●</span> GEOLOCATION <span>●</span> API DESIGN</span>
-              </div>
-              <div className="project-content"><div className="project-meta"><span>PERSONAL PROJECT</span><span>2026 — PRESENT</span></div><h3>BakerStack</h3><p>A B2B bakery-supply platform with a FastAPI backend, geospatial warehouse discovery, and a modern React experience designed around real operational workflows.</p><div className="tag-row"><span>FastAPI</span><span>React</span><span>PostgreSQL / PostGIS</span><span>SQLAlchemy</span></div><a className="project-link" href="https://github.com/karandevang" target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={16}/></a></div>
-            </motion.article>
+      {/* CONTACT */}
+      <section className="wrap contact" id="contact">
+        <div className="contact-panel">
+          <svg className="contact-hills" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 160 L0 110 L120 80 L230 100 L360 60 L480 92 L600 70 L720 98 L860 58 L980 90 L1100 72 L1200 88 L1200 160 Z" fill="#141c22" />
+            <path d="M0 160 L0 130 L160 112 L300 128 L460 106 L640 126 L820 108 L1000 126 L1200 112 L1200 160 Z" fill="#10171c" />
+          </svg>
+          <div className="contact-copy">
+            <h2>Have an interesting engineering problem?</h2>
+            <p>I'm always interested in exploring new ideas, building meaningful software,<br />and connecting with people who are passionate about technology.</p>
           </div>
-          <motion.div {...fadeUp} className="experience-strip"><div className="experience-icon"><Layers3 size={22}/></div><div><span>PROFESSIONAL EXPERIENCE</span><h3>Production systems. Real users. Measurable outcomes.</h3><p>Distributed notifications serving 500K+ users · 99.9% uptime SLA · event-driven services · enterprise integrations.</p></div><a href="/about" aria-label="Read about my experience"><ArrowUpRight/></a></motion.div>
-        </div>
-      </section>
-
-      <section className="explore-section section-pad" id="explore">
-        <div className="container explore-layout">
-          <motion.div {...fadeUp} className="explore-intro"><SectionLabel>ALWAYS IN MOTION</SectionLabel><h2>Curiosity keeps<br /><span>me building.</span></h2><p>My toolkit evolves with the problems I take on. Here’s how I think about the technologies around me — grounded in what I’ve built, what I’m learning, and what I want to understand next.</p><div className="radar"><div className="radar-ring r1"/><div className="radar-ring r2"/><div className="radar-ring r3"/><div className="radar-cross x1"/><div className="radar-cross x2"/><span className="radar-point p1"/><span className="radar-point p2"/><span className="radar-point p3"/><span className="radar-point p4"/><span className="radar-core"/></div><div className="radar-legend"><span><i className="legend-dot green"/> Hands-on</span><span><i className="legend-dot blue"/> Exploring</span><span><i className="legend-dot muted"/> Curious</span></div></motion.div>
-          <div className="explore-columns">
-            <motion.div {...fadeUp} className="explore-column"><div className="explore-number">01</div><h3>What I build with</h3><p>Tools I’ve used to ship software and solve production problems.</p><div className="explore-tags">{stack.map(x=><span key={x}>{x}</span>)}</div></motion.div>
-            <motion.div {...fadeUp} className="explore-column"><div className="explore-number blue">02</div><h3>What I’m exploring</h3><p>Areas I’m actively learning through experiments and projects.</p><ul>{exploring.map(x=><li key={x}><span className="list-dot blue-dot"/>{x}</li>)}</ul></motion.div>
-            <motion.div {...fadeUp} className="explore-column"><div className="explore-number muted">03</div><h3>What I’m curious about</h3><p>Ideas that keep me asking questions about the future of software.</p><ul>{curious.map(x=><li key={x}><span className="list-dot muted-dot"/>{x}</li>)}</ul></motion.div>
+          <div className="contact-actions">
+            <a className="cbtn" href={`mailto:${LINKS.email}`}><Mail size={18} /> Email Me</a>
+            <a className="cbtn" href={LINKS.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn</a>
+            <a className="cbtn" href={LINKS.github} target="_blank" rel="noreferrer"><Github size={18} /> GitHub</a>
+            <a className="cbtn cbtn-solid" href={LINKS.resume} target="_blank" rel="noreferrer">Download Resume <Download size={16} /></a>
           </div>
         </div>
       </section>
-
-      <section className="journey-section section-pad" id="about">
-        <div className="container journey-layout">
-          <motion.div {...fadeUp} className="journey-main"><SectionLabel>THE PATH SO FAR</SectionLabel><h2>Learning by <span>building.</span></h2><p className="journey-lead">A few chapters in a journey shaped by curiosity, collaboration, and a steady appetite for difficult problems.</p>
-            <div className="timeline">{experience.map((item,i)=><div className="timeline-item" key={item.company+item.date}><div className="timeline-marker">{i===0?<span/>:null}</div><div className="timeline-date">{item.date}</div><div className="timeline-info"><h3>{item.role}</h3><b>{item.company}</b><p>{item.detail}</p></div></div>)}</div>
-          </motion.div>
-          <motion.aside {...fadeUp} className="about-card"><div className="about-visual"><div className="about-monogram">K<span>H</span></div><div className="about-orbit ao1"/><div className="about-orbit ao2"/><span className="about-coordinate">42°38' N / 71°19' W</span></div><div className="about-card-content"><SectionLabel>A LITTLE ABOUT ME</SectionLabel><h3>Engineer by craft.<br/><span>Explorer by nature.</span></h3><p>I’m drawn to the space where solid engineering meets new possibilities. I enjoy understanding how things work, building tools that make a difference, and learning whatever the next challenge demands.</p><div className="about-location"><MapPin size={15}/> Lowell, Massachusetts</div><a href="/about" className="text-link">More about me <ArrowUpRight size={16}/></a></div></motion.aside>
-        </div>
-      </section>
-
-      <section className="contact-section section-pad" id="contact">
-        <div className="container">
-          <motion.div {...fadeUp} className="contact-panel"><div className="contact-glow"/><div className="contact-content"><SectionLabel>HAVE SOMETHING IN MIND?</SectionLabel><h2>Have an interesting<br/><span>engineering problem?</span></h2><p>I’d love to hear about it. Let’s talk about systems, ideas, and what we could build next.</p><a className="button button-primary" href="mailto:karanhbkeerthi@gmail.com">Start a conversation <ArrowUpRight size={17}/></a></div><div className="contact-links"><a href="mailto:karanhbkeerthi@gmail.com"><Mail size={18}/><span><small>EMAIL</small>karanhbkeerthi@gmail.com</span><ArrowUpRight size={16}/></a><a href="https://www.linkedin.com/in/karanhb/" target="_blank" rel="noreferrer"><Linkedin size={18}/><span><small>LINKEDIN</small>Connect professionally</span><ArrowUpRight size={16}/></a><a href="https://github.com/karandevang" target="_blank" rel="noreferrer"><Github size={18}/><span><small>GITHUB</small>Explore my code</span><ArrowUpRight size={16}/></a></div></motion.div>
-        </div>
-      </section>
-      <footer className="site-footer"><div className="container footer-inner"><a href="#home" className="footer-brand"><span>K.</span> KARAN HASSAN BALARAMA</a><p>Designed with intention. Built with curiosity.</p><a href="#home">BACK TO TOP ↑</a></div></footer>
     </div>
   );
 }
