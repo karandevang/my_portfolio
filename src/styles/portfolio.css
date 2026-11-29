@@ -147,3 +147,39 @@ body{background:var(--ink)!important;color:var(--white)}
 .project-photo .art-label,.project-photo .art-foot{z-index:2}
 @media(max-width:640px){.hero-photo{height:350px}.hero-photo-caption{left:14px;bottom:15px;font-size:7px;gap:6px}.project-photo{height:235px}}
 @media(prefers-reduced-motion:reduce){.project-photo>img{transition:none}}
+
+/* Projects page */
+.portfolio-projects-page{padding-top:76px;background:#0b0f12;min-height:100vh}
+.portfolio-projects-hero{padding:95px 0 55px;background:radial-gradient(ellipse at 78% 12%,#23403655,transparent 42%),linear-gradient(180deg,#11191b,#0b0f12)}
+.portfolio-projects-hero h1{font-size:clamp(48px,7vw,78px);line-height:1.02;letter-spacing:-.07em;margin:0;max-width:850px}
+.portfolio-projects-hero h1 em,.portfolio-projects-cta h2 em{color:var(--lime);font-style:normal}
+.portfolio-projects-hero>div>p{max-width:650px;color:#9aa9a0;font-size:15px;line-height:1.85;margin:22px 0 30px}
+.portfolio-projects-stats{display:flex;gap:32px;flex-wrap:wrap}
+.portfolio-projects-stats span{display:flex;align-items:center;gap:9px;color:#83928b;font:9px var(--mono);letter-spacing:.12em}
+.portfolio-projects-stats b{color:var(--lime);font-size:17px;letter-spacing:0}
+.portfolio-projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-top:25px;padding-bottom:75px}
+.portfolio-project-card{min-width:0;background:#11181b;border:1px solid #2a383a;transition:border-color .25s,transform .25s}
+.portfolio-project-card:hover{border-color:#718d59;transform:translateY(-3px)}
+.portfolio-project-image{height:235px;position:relative;overflow:hidden;background:#162326}
+.portfolio-project-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,13,15,.66),transparent 55%)}
+.portfolio-project-image img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82);transition:transform .7s}
+.portfolio-project-card:hover .portfolio-project-image img{transform:scale(1.045)}
+.portfolio-project-period,.portfolio-project-icon{position:absolute;z-index:1;bottom:16px}
+.portfolio-project-period{left:18px;color:#e3eee8;background:#111b1ddd;border:1px solid #52675a;padding:7px 10px;font:9px var(--mono)}
+.portfolio-project-icon{right:17px;color:var(--lime);width:34px;height:34px;display:grid;place-items:center;border:1px solid #8cae6877;background:#101b18}
+.portfolio-project-body{padding:24px}
+.portfolio-project-kicker{color:var(--lime);font:9px var(--mono);letter-spacing:.15em}
+.portfolio-project-body h2{font-size:25px;letter-spacing:-.045em;margin:12px 0 4px}
+.portfolio-project-body h3{font-size:12px;color:#a4b7aa;font-weight:500;margin:0 0 13px}
+.portfolio-project-body>p{font-size:12px;line-height:1.85;color:#9aa7a2;margin:0 0 16px}
+.portfolio-project-recognition{display:flex;align-items:flex-start;gap:8px;color:#c9d6a0;font-size:10px;line-height:1.6;margin:0 0 15px}
+.portfolio-project-recognition svg{flex:none;color:var(--lime)}
+.portfolio-project-tags{display:flex;flex-wrap:wrap;gap:7px}
+.portfolio-project-tags span{padding:6px 8px;border:1px solid #30403f;background:#151f21;color:#aab9b0;font:9px var(--mono)}
+.portfolio-project-link{display:inline-flex;align-items:center;gap:9px;margin-top:22px;color:var(--lime);text-decoration:none;font-size:11px}
+.portfolio-project-link:hover{color:#d8ff9a}
+.portfolio-projects-cta{border-top:1px solid #283538;padding-top:48px;padding-bottom:80px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.portfolio-projects-cta h2{font-size:clamp(34px,4.5vw,52px);line-height:1.1;letter-spacing:-.055em;margin:0}
+.portfolio-projects-cta p{font-size:12px;color:#92a097;line-height:1.8;margin:13px 0 0}
+@media(max-width:760px){.portfolio-projects-grid{grid-template-columns:1fr}.portfolio-projects-hero{padding:75px 0 40px}.portfolio-projects-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:640px){.portfolio-projects-page{padding-top:66px}.portfolio-projects-hero h1{font-size:48px}.portfolio-projects-hero>div>p{font-size:13px}.portfolio-project-image{height:205px}.portfolio-project-body{padding:20px}.portfolio-projects-grid{padding-bottom:55px}.portfolio-projects-cta{padding-bottom:60px}}
