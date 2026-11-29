@@ -227,3 +227,37 @@ body{background:var(--ink)!important;color:var(--white)}
 .portfolio-about-cta>a{display:flex;align-items:center;gap:7px;color:var(--lime);font-size:11px;text-decoration:none;white-space:nowrap}
 @media(max-width:760px){.portfolio-about-lower{grid-template-columns:1fr;gap:38px}.portfolio-experience-list{margin-left:0}.portfolio-experience-item{padding-left:28px}.portfolio-experience-period{position:static;width:auto;text-align:left;margin-bottom:2px}.portfolio-experience-marker{left:-17px;top:25px}.portfolio-skills-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.portfolio-about-page{padding-top:66px}.portfolio-about-hero{padding:72px 0 55px}.portfolio-about-hero h1{font-size:48px}.portfolio-about-hero>div>p{font-size:13px}.portfolio-about-section{padding-top:55px;padding-bottom:55px}.portfolio-about-cta{align-items:flex-start;flex-wrap:wrap}.portfolio-about-cta>div{min-width:calc(100% - 50px)}}
+
+/* Contact page */
+.portfolio-contact-page{padding-top:76px;min-height:100vh;background:#0b0f12}
+.portfolio-contact-hero{padding:95px 0 58px;background:radial-gradient(ellipse at 82% 18%,#24433755,transparent 42%),linear-gradient(180deg,#121b1d,#0b0f12)}
+.portfolio-contact-hero h1{font-size:clamp(48px,6.7vw,76px);line-height:1.04;letter-spacing:-.07em;margin:0}
+.portfolio-contact-hero h1 em,.portfolio-contact-aside h2 em{font-style:normal;color:var(--lime)}
+.portfolio-contact-hero>div>p{max-width:650px;color:#9aa9a0;font-size:14px;line-height:1.85;margin:22px 0 0}
+.portfolio-contact-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;padding-top:28px;padding-bottom:85px}
+.portfolio-contact-form-wrap{padding:30px;border:1px solid #2c3a3c;background:#11191c}
+.portfolio-contact-form-wrap h2{font-size:23px;letter-spacing:-.04em;margin:0 0 25px}
+.portfolio-contact-form{display:grid;gap:17px}
+.portfolio-contact-form label{display:grid;gap:8px;color:#aab8b0;font-size:10px}
+.portfolio-contact-form input,.portfolio-contact-form textarea{width:100%;padding:13px 14px;background:#0b1114;border:1px solid #344347;border-radius:2px;color:#e5eee8;font:12px var(--sans);outline:none;resize:vertical}
+.portfolio-contact-form input:focus,.portfolio-contact-form textarea:focus{border-color:#91b66b;box-shadow:0 0 0 2px #91b66b1c}
+.portfolio-contact-form input::placeholder,.portfolio-contact-form textarea::placeholder{color:#64746e}
+.portfolio-contact-form button{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;background:var(--lime);border:0;color:#11170e;font-size:11px;font-weight:700;cursor:pointer;transition:filter .2s}
+.portfolio-contact-form button:hover{filter:brightness(1.08)}
+.portfolio-contact-note{font-size:9px;line-height:1.7;color:#718078;margin:13px 0 0}
+.portfolio-contact-aside{padding:15px 0}
+.portfolio-contact-aside h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.055em;line-height:1.13;margin:0 0 28px}
+.portfolio-contact-methods{border-top:1px solid #2c3b3d}
+.portfolio-contact-method{display:flex;gap:15px;padding:18px 0;border-bottom:1px solid #2c3b3d}
+.portfolio-contact-method>svg{color:var(--lime);flex:none}
+.portfolio-contact-method>div{display:grid;gap:6px}
+.portfolio-contact-method span{color:#7f9087;font:9px var(--mono);letter-spacing:.13em}
+.portfolio-contact-method a,.portfolio-contact-method p{color:#d0dbd3;font-size:12px;text-decoration:none;margin:0}
+.portfolio-contact-method a:hover{color:var(--lime)}
+.portfolio-contact-social{display:flex;gap:12px;margin-top:24px}
+.portfolio-contact-social a{display:flex;align-items:center;gap:8px;padding:11px 13px;border:1px solid #354448;color:#b9c7be;text-decoration:none;font-size:10px}
+.portfolio-contact-social a svg:first-child{color:var(--lime)}
+.portfolio-contact-social a:hover{border-color:#829d61;color:var(--lime)}
+.portfolio-contact-availability{display:flex;align-items:flex-start;gap:9px;margin-top:30px;color:#9cae9e;font:9px var(--mono);letter-spacing:.09em;line-height:1.7}
+@media(max-width:800px){.portfolio-contact-layout{grid-template-columns:1fr;gap:38px}}
+@media(max-width:640px){.portfolio-contact-page{padding-top:66px}.portfolio-contact-hero{padding:72px 0 44px}.portfolio-contact-hero h1{font-size:48px}.portfolio-contact-layout{padding-bottom:60px}.portfolio-contact-form-wrap{padding:22px}.portfolio-contact-aside{padding:0}}
