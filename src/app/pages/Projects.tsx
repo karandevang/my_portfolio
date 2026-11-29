@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
-import { ArrowUpRight, Github, Award, BookOpen, Cpu, BrainCircuit, Activity, Camera } from "lucide-react";
+import { ArrowUpRight, Github, Award, Cpu, BrainCircuit, Activity, Camera } from "lucide-react";
 
-const projects = [
+type Project = { title: string; subtitle: string; description: string; image: string; alt: string; tags: string[]; period: string; recognition?: string; icon: typeof Cpu; featured?: boolean };
+
+const projects: Project[] = [
   {
     title: "DepinDot",
     subtitle: "Distributed AI computing marketplace",
