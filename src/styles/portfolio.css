@@ -132,3 +132,18 @@ body{background:var(--ink)!important;color:var(--white)}
 .mobile-toggle,.mobile-nav{display:none}
 @media(max-width:900px){.nav-shell{width:calc(100% - 42px)}.desktop-nav{gap:0}.nav-item{padding:9px 8px;font-size:10px}.nav-right{gap:11px}.brand{font-size:8px}}
 @media(max-width:680px){.nav-shell{height:66px;width:calc(100% - 36px)}.desktop-nav,.nav-right{display:none}.mobile-toggle{display:grid;place-items:center;background:transparent;color:#dce7e0;border:1px solid #34413e;width:38px;height:38px;border-radius:3px}.mobile-nav{display:flex;flex-direction:column;padding:12px 18px 18px;background:#0e1417;border-top:1px solid #263137;overflow:hidden}.mobile-nav .nav-item{padding:12px 4px;border-bottom:1px solid #202b2e;font-size:12px}.mobile-social{display:flex;gap:20px;padding:15px 4px 0}.mobile-social a{color:var(--lime);text-decoration:none;font:10px var(--mono)}}
+
+/* Photography-led visuals: real imagery replaces decorative CSS mockups. */
+.hero-photo{height:500px;border:1px solid #344743;background:#101719;overflow:hidden;position:relative;isolation:isolate}
+.hero-photo>img,.project-photo>img{width:100%;height:100%;display:block;object-fit:cover}
+.hero-photo>img{object-position:center}
+.hero-photo-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,16,.18),rgba(8,14,16,.05) 45%,rgba(8,14,16,.58)),linear-gradient(0deg,rgba(8,14,16,.78),transparent 38%);pointer-events:none}
+.hero-photo-caption{position:absolute;left:24px;bottom:22px;display:flex;align-items:center;gap:9px;color:#d4e0d8;font:9px var(--mono);letter-spacing:.12em}
+.hero-photo-caption>span:nth-child(2){color:var(--lime)}
+.project-photo{position:relative;background:#101719}
+.project-photo>img{transition:transform .7s ease;filter:saturate(.82) contrast(1.04)}
+.project-card:hover .project-photo>img{transform:scale(1.045)}
+.project-photo-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,14,16,.42),rgba(7,14,16,.05) 70%),linear-gradient(0deg,rgba(7,14,16,.55),transparent 48%);pointer-events:none}
+.project-photo .art-label,.project-photo .art-foot{z-index:2}
+@media(max-width:640px){.hero-photo{height:350px}.hero-photo-caption{left:14px;bottom:15px;font-size:7px;gap:6px}.project-photo{height:235px}}
+@media(prefers-reduced-motion:reduce){.project-photo>img{transition:none}}
