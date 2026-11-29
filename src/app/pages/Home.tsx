@@ -31,24 +31,19 @@ const curious = ["AI infrastructure", "Decentralized compute", "Robotics & autom
 
 function NetworkVisual() {
   return (
-    <div className="network-visual" aria-label="Abstract distributed systems network illustration">
-      <div className="network-grid" />
-      <div className="network-orbit orbit-one" /><div className="network-orbit orbit-two" /><div className="network-orbit orbit-three" />
-      <svg className="network-lines" viewBox="0 0 560 500" role="img" aria-hidden="true">
-        <path d="M280 245 L135 115 L75 245 L155 365 L280 245 L425 115 L490 245 L405 365 Z" />
-        <path d="M135 115 L425 115 M75 245 L490 245 M155 365 L405 365 M135 115 L155 365 M425 115 L405 365" />
-        <path d="M280 245 L280 55 M280 245 L280 445 M75 245 L280 55 L490 245 L280 445 Z" />
-      </svg>
-      <div className="core-node"><div className="core-ring"><Network size={31} /></div><span>SYSTEM CORE</span><small>distributed · resilient · adaptive</small></div>
-      <div className="float-node node-api"><Server size={16} /><span>Scalable systems</span></div>
-      <div className="float-node node-edge"><Cpu size={16} /><span>Edge computing</span></div>
-      <div className="float-node node-ai"><Sparkles size={16} /><span>AI & emerging tech</span></div>
-      <div className="float-node node-data"><Database size={16} /><span>Reliable infrastructure</span></div>
-      <div className="visual-caption"><span className="live-dot" /> SYSTEMS IN MOTION <span>·</span> 01 / 04</div>
-    </div>
+    <figure className="network-visual hero-photo">
+      <img
+        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=85"
+        alt="Illuminated server racks representing scalable computing infrastructure"
+        fetchPriority="high"
+      />
+      <div className="hero-photo-overlay" />
+      <figcaption className="hero-photo-caption">
+        <span className="live-dot" /> BUILDING RELIABLE SYSTEMS <span>·</span> BACKEND / CLOUD / EDGE
+      </figcaption>
+    </figure>
   );
 }
-
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return <div className="section-label"><span />{children}</div>;
 }
@@ -108,17 +103,19 @@ export function Home() {
           </motion.div>
           <div className="project-grid">
             <motion.article {...fadeUp} className="project-card project-depin">
-              <div className="project-art depin-art">
+              <div className="project-art project-photo depin-photo">
+                <img src="https://images.unsplash.com/photo-1664526937033-fe2c11f1be25?auto=format&fit=crop&w=1200&q=85" alt="Connected computing nodes illustrating distributed AI workloads" loading="lazy" />
+                <div className="project-photo-shade" />
                 <div className="art-label">01 — DISTRIBUTED COMPUTE</div>
-                <div className="depin-network"><div className="depin-hub"><Cpu size={27} /><b>DEPIN</b><small>task coordinator</small></div><span className="depin-device d1"><Smartphone /></span><span className="depin-device d2"><Smartphone /></span><span className="depin-device d3"><Smartphone /></span><span className="depin-device d4"><Smartphone /></span><i className="depin-link l1"/><i className="depin-link l2"/><i className="depin-link l3"/><i className="depin-link l4"/></div>
                 <span className="art-foot">EDGE WORKERS <span>●</span> TASK ROUTING <span>●</span> INFERENCE</span>
               </div>
               <div className="project-content"><div className="project-meta"><span>PERSONAL PROJECT</span><span>2026 — PRESENT</span></div><h3>DepinDot</h3><p>A distributed AI computing marketplace that turns idle Android devices into edge workers for batch inference — exploring a more accessible model for compute.</p><div className="tag-row"><span>Go</span><span>Kotlin</span><span>TensorFlow Lite</span><span>PostgreSQL</span></div><a className="project-link" href="https://github.com/karandevang" target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={16}/></a></div>
             </motion.article>
             <motion.article {...fadeUp} className="project-card project-baker">
-              <div className="project-art baker-art">
+              <div className="project-art project-photo baker-photo">
+                <img src="https://images.unsplash.com/photo-1620039423210-439be0d2b3cd?auto=format&fit=crop&w=1200&q=85" alt="Bakery production and supply operations" loading="lazy" />
+                <div className="project-photo-shade" />
                 <div className="art-label">02 — FULL-STACK PLATFORM</div>
-                <div className="baker-window"><div className="window-bar"><span/><span/><span/><small>BAKERSTACK / OPERATIONS</small></div><div className="baker-body"><div className="baker-side"><b>B.</b><i/><i/><i/><i/></div><div className="baker-main"><small>INVENTORY OVERVIEW</small><strong>Warehouse network</strong><div className="baker-stats"><i/><i/><i/></div><div className="baker-map"><span/><span/><span/><span/><b>●</b></div></div></div></div>
                 <span className="art-foot">B2B COMMERCE <span>●</span> GEOLOCATION <span>●</span> API DESIGN</span>
               </div>
               <div className="project-content"><div className="project-meta"><span>PERSONAL PROJECT</span><span>2026 — PRESENT</span></div><h3>BakerStack</h3><p>A B2B bakery-supply platform with a FastAPI backend, geospatial warehouse discovery, and a modern React experience designed around real operational workflows.</p><div className="tag-row"><span>FastAPI</span><span>React</span><span>PostgreSQL / PostGIS</span><span>SQLAlchemy</span></div><a className="project-link" href="https://github.com/karandevang" target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={16}/></a></div>
