@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { Mail, MapPin, Phone, Github, Linkedin, Send, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Github, Linkedin, Send, ArrowUpRight } from "lucide-react";
 
 export function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
@@ -12,7 +12,6 @@ export function Contact() {
 
   const contacts = [
     { icon: Mail, label: "EMAIL", value: "karanhbkeerthi@gmail.com", href: "mailto:karanhbkeerthi@gmail.com" },
-    { icon: Phone, label: "PHONE", value: "+1 (978) 421-4920", href: "tel:+19784214920" },
     { icon: MapPin, label: "LOCATION", value: "Lowell, Massachusetts, USA" }
   ];
 

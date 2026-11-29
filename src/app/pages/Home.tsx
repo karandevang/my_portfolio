@@ -60,7 +60,7 @@ export function Home() {
             <div className="hero-actions">
               <a className="pill pill-solid" href="#work">Explore My Work <ArrowRight size={16} /></a>
               <a className="pill pill-line" href="#contact">Get in Touch</a>
-              <a className="pill pill-text" href={LINKS.resume} target="_blank" rel="noreferrer">Download Resume <Download size={16} /></a>
+              <a className="pill pill-text" href={LINKS.resume} download={LINKS.resumeFile}>Download Resume <Download size={16} /></a>
             </div>
           </div>
           <HeroVisual />
@@ -191,7 +191,7 @@ export function Home() {
             <a className="cbtn" href={`mailto:${LINKS.email}`}><Mail size={18} /> Email Me</a>
             <a className="cbtn" href={LINKS.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn</a>
             <a className="cbtn" href={LINKS.github} target="_blank" rel="noreferrer"><Github size={18} /> GitHub</a>
-            <a className="cbtn cbtn-solid" href={LINKS.resume} target="_blank" rel="noreferrer">Download Resume <Download size={16} /></a>
+            <a className="cbtn cbtn-solid" href={LINKS.resume} download={LINKS.resumeFile}>Download Resume <Download size={16} /></a>
           </div>
         </div>
       </section>

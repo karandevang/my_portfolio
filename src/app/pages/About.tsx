@@ -4,7 +4,7 @@ import { ArrowUpRight, BriefcaseBusiness, GraduationCap, Award, BookOpen, Code2,
 const experience = [
   { period: "SEP 2026 TO PRESENT", role: "Associate Systems Analyst", company: "UMass Lowell", location: "Lowell, MA", detail: "Building and connecting enterprise workflows across .NET, DocuSign, Softdocs, and Salesforce." },
   { period: "OCT 2025 TO MAY 2026", role: "Enterprise Applications Intern", company: "UMass Lowell", location: "Lowell, MA", detail: "Integrated DocuSign e-signature workflows into C#/.NET backend systems, reducing manual document turnaround across 3+ administrative departments. Used Salesforce SOQL and Developer Console to create custom reports and metadata-driven dashboards." },
-  { period: "JUL TO AUG 2025", role: "Full-Stack Developer", company: "Zero to 1", location: "Remote", detail: "Delivered Spring Boot, Angular, and PostgreSQL features with metadata-driven configuration. Built asynchronous GCP Pub/Sub processing and automated transactional email workflows with SendGrid." },
+  { period: "JUN TO AUG 2025", role: "Full-Stack Developer", company: "Zero to 1", location: "Remote", detail: "Delivered Spring Boot, Angular, and PostgreSQL features with metadata-driven configuration. Built asynchronous GCP Pub/Sub processing and automated transactional email workflows with SendGrid." },
   { period: "JAN TO MAY 2025", role: "Graduate Teaching Assistant, Operating Systems", company: "UMass Lowell", location: "Lowell, MA", detail: "Supported 60+ students in labs and office hours covering process scheduling, memory management, synchronization, and concurrency in C, Go, and Linux." },
   { period: "AUG 2022 TO JUL 2024", role: "Software Engineer, promoted to Line Manager", company: "SpurTree Technologies Ltd", location: "Bangalore, India", detail: "Built C#/.NET MVC applications and REST APIs. Architected an Azure Service Bus microservice notification platform serving 500K+ users with a 99.9% uptime SLA; cut database query latency by 20% and led a team of four developers." },
   { period: "MAR TO JUN 2022", role: "MERN Stack Developer Intern", company: "Mindtree (L&T)", location: "Bangalore, India", detail: "Developed web applications with MongoDB, Express, React, and Node.js, focusing on query optimization, indexing, and front-end state management." }
@@ -19,7 +19,7 @@ const skills = [
 
 const education = [
   { degree: "M.S. Computer Science", school: "University of Massachusetts Lowell", place: "Lowell, MA", period: "May 2026", detail: "Coursework: Algorithms, Operating Systems, AI, NLP, Optimization, Social Computing, and UI/UX." },
-  { degree: "B.S. Computer Science", school: "Malnad College of Engineering", place: "Hassan, India", period: "Aug 2022", detail: "Coursework: Object-Oriented Programming, AI, Machine Learning, and Relational Databases." }
+  { degree: "B.E. Computer Science", school: "Malnad College of Engineering", place: "Hassan, India", period: "Aug 2022", detail: "Coursework: Object-Oriented Programming, AI, Machine Learning, and Relational Databases." }
 ];
 
 const certifications = [
